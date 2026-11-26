@@ -1,0 +1,12 @@
+# 开发机专用：宝塔 php.ini 副本（清空了 disable_functions）
+_cli.ini
+
+/vendor/
+/runtime/
+/data/*.db
+.idea/
+.vscode/
+*.log
+
+# 环境变量（数据库配置等）
+.env
