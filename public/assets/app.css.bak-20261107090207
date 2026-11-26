@@ -1,0 +1,201 @@
+/* 门店管理系统 · 轻量后台样式（无外部依赖，可离线使用） */
+:root {
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --border: #e3e6ea;
+  --text: #23282d;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warn: #d97706;
+  --radius: 8px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.6;
+}
+a { color: var(--primary); text-decoration: none; }
+.wrap { display: flex; min-height: 100vh; }
+
+/* 侧边栏 */
+.sidebar {
+  width: 210px; background: #1f2937; color: #d1d5db; flex-shrink: 0; padding: 0 0 24px;
+}
+.sidebar .brand {
+  padding: 18px 16px; font-size: 15px; font-weight: 600; color: #fff; border-bottom: 1px solid #374151;
+}
+.sidebar .nav-group { padding: 14px 16px 4px; font-size: 12px; color: #6b7280; letter-spacing: .5px; }
+.sidebar a.nav-item {
+  display: block; padding: 8px 16px; color: #d1d5db; font-size: 14px; border-left: 3px solid transparent;
+}
+.sidebar a.nav-item:hover { background: #374151; color: #fff; }
+.sidebar a.nav-item.active { background: #374151; color: #fff; border-left-color: var(--primary); }
+
+/* 主区 */
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  height: 56px; background: var(--panel); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 20px;
+}
+.topbar .title { font-size: 16px; font-weight: 600; }
+.topbar .who { color: var(--muted); font-size: 13px; }
+.topbar-left { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.content { padding: 20px; }
+
+/* 卡片 / 表格 */
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+.card-head {
+  padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex;
+  align-items: center; justify-content: space-between;
+}
+.card-head h3 { margin: 0; font-size: 15px; }
+.card-body { padding: 16px; }
+table.grid { width: 100%; border-collapse: collapse; }
+table.grid th, table.grid td {
+  padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle;
+}
+table.grid th { background: #fafbfc; font-weight: 600; color: var(--muted); font-size: 13px; }
+table.grid tbody tr:hover { background: #fafbfc; }
+.empty { padding: 32px; text-align: center; color: var(--muted); }
+
+/* 表单 */
+.form-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.field { margin-bottom: 14px; flex: 1; min-width: 200px; }
+.field label { display: block; margin-bottom: 6px; font-weight: 500; font-size: 13px; }
+.field .hint { color: var(--muted); font-size: 12px; margin-top: 4px; }
+input[type=text], input[type=number], input[type=password], input[type=date], select, textarea {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px;
+  font-size: 14px; background: #fff; color: var(--text);
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+textarea { min-height: 70px; resize: vertical; }
+
+/* 按钮 */
+.btn {
+  display: inline-block; padding: 8px 14px; border-radius: 6px; border: 1px solid transparent;
+  cursor: pointer; font-size: 14px; background: var(--primary); color: #fff;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn-sm { padding: 5px 10px; font-size: 13px; }
+.btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+.btn-outline:hover { background: #f3f4f6; }
+.btn-danger { background: var(--danger); }
+.btn-danger:hover { background: #b91c1c; }
+.btn-success { background: var(--success); }
+
+/* 徽标 / 提示 */
+.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+.badge-green { background: #dcfce7; color: #166534; }
+.badge-red { background: #fee2e2; color: #991b1b; }
+.badge-yellow { background: #fef3c7; color: #92400e; }
+.badge-gray { background: #e5e7eb; color: #374151; }
+.alert { padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; }
+.alert-success { background: #dcfce7; color: #166534; }
+.alert-danger { background: #fee2e2; color: #991b1b; }
+
+/* 统计卡 */
+.stats { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+.stat {
+  flex: 1; min-width: 160px; background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px;
+}
+.stat .label { color: var(--muted); font-size: 13px; }
+.stat .value { font-size: 22px; font-weight: 600; margin-top: 4px; }
+
+/* 登录页 */
+.login-page { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+.login-card { width: 340px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+.login-card h2 { margin: 0 0 18px; font-size: 18px; text-align: center; }
+
+/* 权限勾选 */
+.perms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 12px; }
+.perms label { font-weight: 400; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+
+/* 房态看板：桌面网格 / 移动卡片 双形态（同数据双渲染，CSS 切换） */
+.board-mobile { display: none; }
+.board-summary { color: var(--muted); font-size: 13px; padding: 10px 12px; }
+.room-card { border-bottom: 1px solid var(--border); padding: 12px; }
+.room-card:last-child { border-bottom: 0; }
+.room-card-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.room-name { font-weight: 600; font-size: 15px; }
+.room-type { color: var(--muted); font-size: 12px; margin-left: 6px; }
+.room-free { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.room-bk {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-top: 8px; padding: 9px 10px; background: #f0f6ff; border-radius: 6px;
+  color: var(--text);
+}
+.room-bk:active { background: #e2edff; }
+.bk-time { font-weight: 600; font-size: 13px; white-space: nowrap; }
+.bk-cust { font-weight: 500; }
+.bk-staff { color: var(--muted); font-size: 13px; margin-left: auto; }
+
+/* ============================================================
+   响应式（手机 / 平板 ≤768px）
+   桌面端不受影响：汉堡按钮与遮罩默认隐藏，媒体查询内才生效
+   ============================================================ */
+.nav-toggle { display: none; }
+.nav-mask { display: none; }
+
+@media (max-width: 768px) {
+  .content { padding: 12px; }
+  .topbar {
+    height: auto; min-height: 52px; padding: 8px 12px; flex-wrap: wrap; row-gap: 4px;
+  }
+  .topbar .title { font-size: 15px; }
+  .topbar .who { font-size: 12px; }
+
+  /* —— 抽屉导航 —— */
+  .nav-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; margin-right: 4px; padding: 0; flex-shrink: 0;
+    background: #fff; border: 1px solid var(--border); border-radius: 6px;
+    font-size: 17px; line-height: 1; color: var(--text); cursor: pointer;
+  }
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
+    width: 230px; max-width: 80vw; overflow-y: auto;
+    transform: translateX(-100%); transition: transform .2s ease;
+  }
+  body.nav-open .sidebar { transform: translateX(0); box-shadow: 0 0 30px rgba(0, 0, 0, .35); }
+  .nav-mask {
+    display: block; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 90;
+    background: rgba(0, 0, 0, .4); opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  }
+  body.nav-open .nav-mask { opacity: 1; pointer-events: auto; }
+
+  /* —— 表格：横向滚动容器（footer JS 自动包裹） —— */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table-wrap > table.grid { min-width: 640px; }
+
+  /* —— 表单单列 + 防 iOS 聚焦自动放大（输入字号必须 ≥16px） —— */
+  .form-row .field { min-width: 100%; }
+  input[type=text], input[type=number], input[type=password],
+  input[type=date], select, textarea { font-size: 16px; padding: 10px; }
+  .btn { padding: 10px 16px; }
+  .btn-sm { padding: 8px 12px; }
+
+  /* —— 统计卡两列 —— */
+  .stats { gap: 10px; }
+  .stat { flex: 1 1 calc(50% - 5px); min-width: 0; padding: 12px; }
+  .stat .value { font-size: 18px; }
+
+  /* —— 权限勾选两列 —— */
+  .perms { grid-template-columns: repeat(2, 1fr); }
+
+  /* —— 登录卡撑满留边 —— */
+  .login-page { padding: 12px; }
+  .login-card { width: auto; max-width: 360px; padding: 20px; }
+
+  /* —— 房态看板切换为卡片形态 —— */
+  .board-desktop { display: none; }
+  .board-mobile { display: block; padding: 4px 0 8px; }
+
+  /* —— 卡片头部允许换行（长标题 + 按钮不再挤压） —— */
+  .card-head { flex-wrap: wrap; row-gap: 8px; }
+}

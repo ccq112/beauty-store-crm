@@ -1,0 +1,38 @@
+<?php
+/** @var string|null $error @var string|null $username */
+?>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>登录 · 门店管理系统</title>
+    <link rel="stylesheet" href="/assets/app.css">
+    <script src="/assets/theme.js"></script>
+</head>
+<body>
+<button class="theme-toggle theme-toggle-float" type="button" title="换主题颜色" aria-label="换主题颜色">🎨</button>
+<div class="login-page">
+    <div class="login-card">
+        <h2>门店管理系统</h2>
+        <?php if (!empty($error)): ?>
+            <div class="alert alert-danger"><?= crm_escape($error) ?></div>
+        <?php endif; ?>
+        <form method="post" action="/login">
+            <div class="field">
+                <label>用户名</label>
+                <input type="text" name="username" value="<?= crm_escape($username ?? '') ?>" autofocus>
+            </div>
+            <div class="field">
+                <label>密码</label>
+                <input type="password" name="password">
+            </div>
+            <button type="submit" class="btn" style="width:100%">登 录</button>
+        </form>
+        <p style="margin-top:16px;color:#6b7280;font-size:12px;text-align:center">
+            初始账号由 db:init 创建<br>登录后请在「员工管理」修改密码
+        </p>
+    </div>
+</div>
+</body>
+</html>
